@@ -45,12 +45,16 @@
       return utcTime.getTime();
     }
 
-    function formatTime(dateObj) {
-      var hours = String(dateObj.getHours()).padStart(2, "0");
-      var minutes = String(dateObj.getMinutes()).padStart(2, "0");
-      var seconds = String(dateObj.getSeconds()).padStart(2, "0");
-      return hours + ":" + minutes + ":" + seconds;
-    }
+   function getCurrentTime(utcOffset){
+    var mil = 1000 * 60 * 60;
+    var time = new Date(getUtcTime() + utcOffset * mil);
+    return time.toLocaleTimeString();
+}
+
+function displayWorldTime(){
+    var dt = new Date();
+    document.getElementById("local").innerHTML = "Local time : " + dt.toLocaleTimeString();
+
 
     function displayWorldTime() {
       var localDt = new Date();
