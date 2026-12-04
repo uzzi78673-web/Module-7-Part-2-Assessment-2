@@ -54,31 +54,26 @@
 function displayWorldTime(){
     var dt = new Date();
     document.getElementById("local").innerHTML = "Local time : " + dt.toLocaleTimeString();
+}
 
+    var output = '<table id="cities">';
+    output += `
+        <tr>
+            <th class="col1"></th>
+            <th class="col2"></th>
+            <th></th>
+        </tr>
+    `;
 
-    function displayWorldTime() {
-      var localDt = new Date();
-      document.getElementById("local").innerHTML = "Local Time: " + formatTime(localDt);
-
-      var utcMs = getUtcTime();
-      var html = "";
-
-      for (var i = 0; i < cities.length; i++) {
-        var city = cities[i];
-        var cityTime = new Date(utcMs + city.utcOffset * 3600000);
-        html +=
-          '<div class="city-row">' +
-            '<img src="flags/' + city.flag + '" alt="' + city.name + ' flag" />' +
-            '<span class="city-name">' + city.name + "</span>" +
-            '<span class="city-time">' + formatTime(cityTime) + "</span>" +
-          "</div>";
-      }
-
-      document.getElementById("output").innerHTML = html;
+    for(a = 0; a < cities.length; a++){
+        output += `
+            <tr>
+                <td><img src="img/${cities[a].flag}"/></td>
+                <td>${cities[a].name}</td>
+                <td>${getCurrentTime(cities[a].utcOffset)}</td>
+            </tr>
+        `;
     }
 
-    displayWorldTime();
-    setInterval(displayWorldTime, 1000);
-  </script>
 </body>
 </html>
