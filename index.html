@@ -1,45 +1,80 @@
-</!DOCTYPE html>
-  <html>
-       <head>
-            <title>World Time<title>
-            <meta charset="UTF-8">
-            <meta name="viewport" content="width=width-device, initial-scale="1.0">
-            <link rel="stylesheet" href=css/style.css">
-       <head>
-       <body>
-            <p id="local">Loading...</p>
-            <div id="output"><div>
-      <script>
-          var cities = [
-            {name: "Istanbul", utcOffset: 3, flag "turkey.png"}
-            {name: "New York City", utcOffset:-5, flag "United-States-of-America.png"}
-            {name: "Tokyo", utcOffset: 9, flag: "Japan.png"},
-            {name: "Moscow", utcOffset: 3, flag: "Russia.png"},
-            {name: "Rio De Janeiro", utcOffset: -3, flag: "Brazil.png"},
-            {name: "Sydney", utcOffset: 11, flag: "Australia.png"},
-            {name: "Vancouver", utcOffset: -8, flag: "Canada.png"},
-            {name: "Beijing", utcOffset: 8, flag: "China.png"}
-            ];
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>World Time</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <p id="local">Loading...</p>
+  <div id="output"></div>
 
-        cities.sort(compare);
-        console.log(cities);
-        function compare(a, b){
-            var cityA = a.name;
-            var cityB = b.name;
+  <script>
+    var cities = [
+      { name: "Istanbul", utcOffset: 3, flag: "turkey.png" },
+      { name: "New York City", utcOffset: -5, flag: "United-States-of-America.png" },
+      { name: "Tokyo", utcOffset: 9, flag: "Japan.png" },
+      { name: "Moscow", utcOffset: 3, flag: "Russia.png" },
+      { name: "Rio De Janeiro", utcOffset: -3, flag: "Brazil.png" },
+      { name: "Sydney", utcOffset: 11, flag: "Australia.png" },
+      { name: "Vancouver", utcOffset: -8, flag: "Canada.png" },
+      { name: "Beijing", utcOffset: 8, flag: "China.png" }
+    ];
 
-           var comparison = a;
-          if(CityA > cityB){
-              comparison = 1;
-          }
-          reurn comparison;
+    cities.sort(compare);
+    console.log(cities);
+
+    function compare(a, b) {
+      var cityA = a.name;
+      var cityB = b.name;
+
+      var comparison = 0;
+      if (cityA > cityB) {
+        comparison = 1;
+      } else if (cityA < cityB) {
+        comparison = -1;
       }
-        
-        function getUtcTime(){
-            var dt = new Date();
-            var utcOffset = dt.getTimezoneOffset() * 60000;
-            var utcTime = new Date(dt.getTime() * utcOffset);
-            retur utcTime.getTime();
-        }
-      </script>
-    </body>
-    </html>
+      return comparison;
+    }
+
+    function getUtcTime() {
+      var dt = new Date();
+      var utcOffset = dt.getTimezoneOffset() * 60000;
+      var utcTime = new Date(dt.getTime() + utcOffset);
+      return utcTime.getTime();
+    }
+
+    function formatTime(dateObj) {
+      var hours = String(dateObj.getHours()).padStart(2, "0");
+      var minutes = String(dateObj.getMinutes()).padStart(2, "0");
+      var seconds = String(dateObj.getSeconds()).padStart(2, "0");
+      return hours + ":" + minutes + ":" + seconds;
+    }
+
+    function displayWorldTime() {
+      var localDt = new Date();
+      document.getElementById("local").innerHTML = "Local Time: " + formatTime(localDt);
+
+      var utcMs = getUtcTime();
+      var html = "";
+
+      for (var i = 0; i < cities.length; i++) {
+        var city = cities[i];
+        var cityTime = new Date(utcMs + city.utcOffset * 3600000);
+        html +=
+          '<div class="city-row">' +
+            '<img src="flags/' + city.flag + '" alt="' + city.name + ' flag" />' +
+            '<span class="city-name">' + city.name + "</span>" +
+            '<span class="city-time">' + formatTime(cityTime) + "</span>" +
+          "</div>";
+      }
+
+      document.getElementById("output").innerHTML = html;
+    }
+
+    displayWorldTime();
+    setInterval(displayWorldTime, 1000);
+  </script>
+</body>
+</html>
