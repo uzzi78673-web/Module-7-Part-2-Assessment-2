@@ -10,7 +10,12 @@
             <p id="local">Loading...</p>
             <div id="output"><div>
       <script>
-
+            function getUtcTime(){
+            var dt = new Date();
+            var utcOffset = dt.getTimezoneOffset() * 60000;
+            var utcTime = new Date(dt.getTime() * utcOffset);
+            retur utcTime.getTime();
+        }
       </script>
     </body>
     </html>
