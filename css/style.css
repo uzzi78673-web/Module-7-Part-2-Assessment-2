@@ -1,83 +1,36 @@
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+body{
+    font-family: "Raleway", sans-serif;
 }
 
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  background-color: #0f172a;
-  color: #f8fafc;
-  min-height: 100vh;
-  padding: 32px 16px;
+#local{
+    width: 100%;
+    background-color: #[unclear];
+    padding: 15px 0;
+    margin: 0;
+
+    font-size: 1.5rem;
+    color: white;
+    text-align: center;
 }
 
-#local {
-  max-width: 640px;
-  margin: 0 auto 24px auto;
-  padding: 16px 20px;
-  background-color: #1e293b;
-  border: 1px solid #334155;
-  border-radius: 10px;
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #38bdf8;
-  text-align: center;
+#cities{
+    border-collapse: collapse;
+    width: 100%;
 }
 
-#output {
-  max-width: 640px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+#cities td{
+    border: 1px solid #dedede;
+    padding: 8px;
 }
 
-.city-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 14px 18px;
-  background-color: #1e293b;
-  border: 1px solid #334155;
-  border-radius: 10px;
+#cities tr:nth-child(even){
+    background-color: #f2f2f2;
 }
 
-.city-row img {
-  width: 36px;
-  height: 24px;
-  object-fit: cover;
-  border-radius: 4px;
-  flex-shrink: 0;
+.col1{
+    width: 10%;
 }
 
-.city-name {
-  flex: 1;
-  font-size: 1rem;
-  font-weight: 600;
-  color: #f1f5f9;
+.col2{
+    width: 45%;
 }
-
-.city-time {
-  font-size: 1rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: #e2e8f0;
-}
-
-@media (max-width: 480px) {
-  #local {
-    font-size: 1.05rem;
-    padding: 14px 16px;
-  }
-
-  .city-row {
-    padding: 12px 14px;
-    gap: 10px;
-  }
-
-  .city-name,
-  .city-time {
-    font-size: 0.92rem;
-  }
