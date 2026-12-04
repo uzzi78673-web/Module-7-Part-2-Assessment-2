@@ -45,35 +45,41 @@
       return utcTime.getTime();
     }
 
-   function getCurrentTime(utcOffset){
-    var mil = 1000 * 60 * 60;
-    var time = new Date(getUtcTime() + utcOffset * mil);
-    return time.toLocaleTimeString();
-}
-
-function displayWorldTime(){
-    var dt = new Date();
-    document.getElementById("local").innerHTML = "Local time : " + dt.toLocaleTimeString();
-}
-
-    var output = '<table id="cities">';
-    output += `
-        <tr>
-            <th class="col1"></th>
-            <th class="col2"></th>
-            <th></th>
-        </tr>
-    `;
-
-    for(a = 0; a < cities.length; a++){
-        output += `
-            <tr>
-                <td><img src="img/${cities[a].flag}"/></td>
-                <td>${cities[a].name}</td>
-                <td>${getCurrentTime(cities[a].utcOffset)}</td>
-            </tr>
-        `;
+    function getCurrentTime(utcOffset) {
+      var mil = 1000 * 60 * 60;
+      var time = new Date(getUtcTime() + utcOffset * mil);
+      return time.toLocaleTimeString();
     }
 
+    function displayWorldTime() {
+      var dt = new Date();
+      document.getElementById("local").innerHTML = "Local time : " + dt.toLocaleTimeString();
+
+      var output = '<table id="cities">';
+      output += `
+        <tr>
+          <th class="col1"></th>
+          <th class="col2"></th>
+          <th></th>
+        </tr>
+      `;
+
+      for (var a = 0; a < cities.length; a++) {
+        output += `
+          <tr>
+            <td><img src="flags/${cities[a].flag}" alt="${cities[a].name} flag" /></td>
+            <td>${cities[a].name}</td>
+            <td>${getCurrentTime(cities[a].utcOffset)}</td>
+          </tr>
+        `;
+      }
+
+      output += "</table>";
+      document.getElementById("output").innerHTML = output;
+    }
+
+    displayWorldTime();
+    setInterval(displayWorldTime, 1000);
+  </script>
 </body>
 </html>
