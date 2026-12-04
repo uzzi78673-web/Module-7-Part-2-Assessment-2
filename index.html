@@ -61,13 +61,12 @@
       for (var a = 0; a < cities.length; a++) {
         output += `
           <tr>
-            <td><img src="img/${cities[a].flag}" alt="${cities[a].name} flag" /></td>
-            <td>${cities[a].name}</td>
-            <td>${getCurrentTime(cities[a].utcOffset)}</td>
+             <td><img src="img/${cities[a].flag}" alt="${cities[a].name} flag" /></td>
+             <td>${cities[a].name}</td>
+             <td>${getCurrentTime(cities[a].utcOffset)}</td>
           </tr>
         `;
       }
-
       output += "</table>";
       document.getElementById("output").innerHTML = output;
     }
