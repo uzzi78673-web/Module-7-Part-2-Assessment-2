@@ -56,18 +56,12 @@
       document.getElementById("local").innerHTML = "Local time : " + dt.toLocaleTimeString();
 
       var output = '<table id="cities">';
-      output += `
-        <tr>
-          <th class="col1"></th>
-          <th class="col2"></th>
-          <th></th>
-        </tr>
-      `;
+      output += '<tr><th class="col1"></th>th class="col2"></th><th></th></tr>';
 
       for (var a = 0; a < cities.length; a++) {
         output += `
           <tr>
-            <td><img src="flags/${cities[a].flag}" alt="${cities[a].name} flag" /></td>
+            <td><img src="img/${cities[a].flag}" alt="${cities[a].name} flag" /></td>
             <td>${cities[a].name}</td>
             <td>${getCurrentTime(cities[a].utcOffset)}</td>
           </tr>
