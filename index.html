@@ -56,7 +56,13 @@
       document.getElementById("local").innerHTML = "Local time : " + dt.toLocaleTimeString();
 
       var output = '<table id="cities">';
-      output += '<tr><th class="col1"></th>th class="col2"></th><th></th></tr>';
+      output += '
+              <tr>
+                  <th class="col1"></th>
+                  <th class="col2"></th>
+                  <th></th>
+              </tr>
+      ';
 
       for (var a = 0; a < cities.length; a++) {
         output += `
